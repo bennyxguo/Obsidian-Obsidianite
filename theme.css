@@ -435,6 +435,21 @@ span.cm-formatting-list,
   z-index: 5;
 }
 
+/* Tasks plugin query results (```tasks blocks): the theme's padding and
+   text-indent put the hidden native checkbox ~45px away from the drawn
+   ::before box in Live Preview, so clicks on the box did nothing.
+   Pin the checkbox under the box and keep the text gap consistent. */
+.contains-task-list.plugin-tasks-query-result .task-list-item > input.task-list-item-checkbox {
+  position: absolute;
+  top: 2px;
+  left: -25px;
+}
+
+.contains-task-list.plugin-tasks-query-result > li.task-list-item {
+  padding-left: 8px;
+  text-indent: 0;
+}
+
 .markdown-preview-view ul > li.task-list-item.is-checked {
   text-decoration: line-through !important;
   color: var(--interactive-accent) !important;
